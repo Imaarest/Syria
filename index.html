@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>متوقع الذكاء الاصطناعي | نظام التوقعات الذكي</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- CSS Dependencies -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet" />
+    
+    <style>
+      :root {
+        --background: #000000;
+        --foreground: #4ade80;
+      }
+      body {
+        background-color: var(--background);
+        color: var(--foreground);
+        font-family: 'Cairo', sans-serif;
+        text-shadow: 0 0 3px rgba(74, 222, 128, 0.4);
+        overflow-x: hidden;
+      }
+      .mono-font {
+        font-family: 'Share Tech Mono', monospace;
+      }
+      .cursor::after {
+        content: "_";
+        animation: blink 1s step-end infinite;
+      }
+      @keyframes blink { 50% { opacity: 0; } }
+      
+      .error-glow {
+        box-shadow: 0 0 30px rgba(239, 68, 68, 0.4);
+        border: 2px solid #ef4444;
+      }
+      .shimmer-btn {
+        position: relative;
+        overflow: hidden;
+        background: #1a202c;
+        border: 1px solid #f6e05e;
+        color: #f6e05e;
+        transition: all 0.3s;
+      }
+      .shimmer-btn::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: -150%;
+        width: 75%;
+        height: 100%;
+        background: linear-gradient(90deg, transparent, rgba(246, 224, 94, 0.4), transparent);
+        animation: shimmer 5s infinite linear;
+      }
+      @keyframes shimmer {
+        0% { transform: translateX(0); }
+        100% { transform: translateX(350%); }
+      }
+      .winner-item {
+        animation: slideInFromRight 0.5s ease-out forwards;
+      }
+      @keyframes slideInFromRight {
+        from { opacity: 0; transform: translateX(30px); }
+        to { opacity: 1; transform: translateX(0); }
+      }
+      .modal-blur { backdrop-filter: blur(10px); }
+      .signal-card { transition: all 0.3s ease; }
+      .signal-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 0 20px rgba(34, 197, 94, 0.3);
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Landing Page -->
+    <div id="landing-page" class="min-h-screen flex flex-col items-center justify-center p-4">
+      <div class="text-center mb-12">
+        <h1 class="text-4xl md:text-7xl tracking-widest font-bold mb-4 mono-font">
+          <span>متوقع AI</span><span class="cursor"></span>
+        </h1>
+        <p class="text-gray-500 text-lg uppercase tracking-widest mono-font">// نظام الاختراق نشط //</p>
+      </div>
+      <button
+        onclick="enterApp()"
+        class="bg-transparent border-2 border-green-400 text-green-400 px-12 py-4 text-xl font-bold hover:bg-green-400 hover:text-black transition-all duration-300 shadow-lg shadow-green-500/20"
+      >
+        الحصول على إشارات AI
+      </button>
+    </div>
+
+    <!-- Main App Content -->
+    <div id="app-container" class="hidden min-h-screen container mx-auto p-4 md:p-8">
+      <header class="w-full flex justify-between items-center mb-12">
+        <button class="shimmer-btn rounded-md px-6 py-2 text-sm font-bold flex items-center gap-2">
+          <i class="fas fa-star"></i> اليانصيب
+        </button>
+        <button onclick="logout()" class="bg-red-600/20 border border-red-600 text-red-500 px-4 py-2 rounded hover:bg-red-600 hover:text-white transition-all flex items-center gap-2">
+          <i class="fas fa-sign-out-alt"></i> تسجيل الخروج
+        </button>
+      </header>
+
+      <!-- Live Feed -->
+      <section class="mb-16">
+        <h3 class="text-center text-xl mb-6 tracking-widest flex items-center justify-center gap-2">
+          // كبار الرابحين //
+          <span class="bg-red-600 text-white text-xs font-bold px-2 py-1 rounded animate-pulse">مباشر</span>
+        </h3>
+        <div id="live-feed-container" class="h-28 bg-black/30 border border-green-800/40 rounded-md p-3 flex items-center gap-4 overflow-x-hidden relative">
+          <!-- JS will populate winners here -->
+        </div>
+      </section>
+
+      <!-- Signals Grid -->
+      <section>
+        <h2 class="text-3xl md:text-5xl text-center mb-12 tracking-widest font-bold">// إشارات الذكاء الاصطناعي //</h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
+          
+          <!-- VIP Sports -->
+          <div onclick="showPaywall()" class="signal-card bg-[#0d0d0d] border border-yellow-700 rounded-xl overflow-hidden flex flex-col group cursor-pointer">
+            <div class="relative h-48 overflow-hidden">
+              <img src="https://iili.io/KOce6qG.png" class="w-full h-full object-cover blur-[4px] group-hover:blur-0 transition-all duration-500" alt="vip" />
+              <div class="absolute inset-0 bg-black/40 flex items-center justify-center">
+                <i class="fas fa-lock text-yellow-300 text-4xl"></i>
+              </div>
+            </div>
+            <div class="p-6 text-center">
+              <h3 class="text-xl font-bold mb-2 text-yellow-300">متوقع الرياضة VIP</h3>
+              <p class="text-sm text-gray-400 mb-6">دقة 99% في المراهنات الرياضية</p>
+              <button class="w-full bg-yellow-600 text-black py-3 font-bold uppercase">تفعيل VIP</button>
+            </div>
+          </div>
+
+          <!-- Aviator -->
+          <div onclick="showPaywall()" class="signal-card bg-[#0d0d0d] border border-green-800 rounded-xl overflow-hidden flex flex-col group cursor-pointer">
+            <div class="relative h-48 overflow-hidden">
+              <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQqBdX8SuaC1Ws7ZYuCVQstQ4qRi9A_3SWujg&s" class="w-full h-full object-cover" alt="aviator" />
+            </div>
+            <div class="p-6 text-center">
+              <h3 class="text-xl font-bold mb-2 text-green-400">متوقع أفياتور</h3>
+              <p class="text-sm text-gray-400 mb-6">تحليل مسار الرحلة في الوقت الحقيقي</p>
+              <button class="w-full bg-green-600 text-black py-3 font-bold uppercase">تفعيل</button>
+            </div>
+          </div>
+
+          <!-- Mines -->
+          <div onclick="showPaywall()" class="signal-card bg-[#0d0d0d] border border-green-800 rounded-xl overflow-hidden flex flex-col group cursor-pointer">
+            <div class="relative h-48 overflow-hidden">
+              <img src="https://rotativka.com/en/wp-content/uploads/sites/3/2021/06/Mines-Demo.jpg" class="w-full h-full object-cover" alt="mines" />
+            </div>
+            <div class="p-6 text-center">
+              <h3 class="text-xl font-bold mb-2 text-green-400">متوقع الألغام</h3>
+              <p class="text-sm text-gray-400 mb-6">ماسح الخلايا الآمنة بالذكاء الاصطناعي</p>
+              <button class="w-full bg-green-600 text-black py-3 font-bold uppercase">تفعيل</button>
+            </div>
+          </div>
+
+          <!-- Penalty -->
+          <div onclick="showPaywall()" class="signal-card bg-[#0d0d0d] border border-green-800 rounded-xl overflow-hidden flex flex-col group cursor-pointer">
+            <div class="relative h-48 overflow-hidden">
+              <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcThYP5CGxc52hWd4ToMHI8MIJhun5BEjHh5LQ&s" class="w-full h-full object-cover" alt="penalty" />
+            </div>
+            <div class="p-6 text-center">
+              <h3 class="text-xl font-bold mb-2 text-green-400">متوقع ضربات الجزاء</h3>
+              <p class="text-sm text-gray-400 mb-6">تحديد منطقة الهدف المثالية</p>
+              <button class="w-full bg-green-600 text-black py-3 font-bold uppercase">تفعيل</button>
+            </div>
+          </div>
+
+        </div>
+      </section>
+    </div>
+
+    <!-- Paywall Modal -->
+    <div id="paywall-modal" class="hidden fixed inset-0 bg-black/90 modal-blur flex items-center justify-center p-4 z-[100]">
+      <div class="bg-[#0a0a0a] border-2 border-red-600 error-glow rounded-lg max-w-md w-full p-8 text-center relative overflow-hidden">
+        <div class="absolute top-0 left-0 p-2 bg-red-600 text-black text-[10px] font-bold uppercase">تم رفض الوصول</div>
+        
+        <div class="mb-6 flex justify-center">
+          <i class="fas fa-exclamation-triangle text-red-600 text-6xl animate-pulse"></i>
+        </div>
+        
+        <h2 class="text-3xl font-bold text-white mb-6 uppercase tracking-tighter">خطأ في النظام</h2>
+        
+        <div class="space-y-6 text-lg text-gray-300 mb-10 leading-relaxed text-right">
+          <p>للحصول على وصول لبرنامج المتوقع، يجب عليك شحن حسابك في <span class="text-blue-400 font-bold">1xbet</span>.</p>
+          
+          <div class="bg-red-600/10 border border-red-600/50 p-6 rounded-md">
+            <p class="text-white text-sm mb-2 font-bold text-center">المبلغ المطلوب:</p>
+            <p class="text-2xl font-black text-red-500 uppercase text-center">
+              بحد أدنى <span class="underline decoration-double">50,000 ل.س</span>
+            </p>
+          </div>
+        </div>
+
+        <button onclick="hidePaywall()" class="w-full bg-red-600 text-white py-4 font-black hover:bg-red-500 transition-all active:scale-95 shadow-lg shadow-red-600/30 uppercase tracking-widest">
+          إغلاق النافذة
+        </button>
+
+        <div class="absolute -bottom-10 -right-10 opacity-10 pointer-events-none">
+          <i class="fas fa-user-secret text-9xl"></i>
+        </div>
+      </div>
+    </div>
+
+    <!-- Script Logic -->
+    <script>
+      const landing = document.getElementById('landing-page');
+      const app = document.getElementById('app-container');
+      const paywall = document.getElementById('paywall-modal');
+      const winnersContainer = document.getElementById('live-feed-container');
+
+      const names = ["حمزة", "ياسين", "علي", "سارة", "محمد", "نور", "أحمد", "ليلى", "كريم", "جنى"];
+      const games = [
+        { name: "Aviator", icon: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQqBdX8SuaC1Ws7ZYuCVQstQ4qRi9A_3SWujg&s" },
+        { name: "Mines", icon: "https://rotativka.com/en/wp-content/uploads/sites/3/2021/06/Mines-Demo.jpg" },
+        { name: "Penalty", icon: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcThYP5CGxc52hWd4ToMHI8MIJhun5BEjHh5LQ&s" }
+      ];
+
+      function enterApp() {
+        landing.classList.add('hidden');
+        app.classList.remove('hidden');
+        localStorage.setItem('app_entered', 'true');
+        startWinnerFeed();
+      }
+
+      function logout() {
+        app.classList.add('hidden');
+        landing.classList.remove('hidden');
+        localStorage.removeItem('app_entered');
+      }
+
+      function showPaywall() {
+        paywall.classList.remove('hidden');
+      }
+
+      function hidePaywall() {
+        paywall.classList.add('hidden');
+      }
+
+      function generateWinner() {
+        const name = names[Math.floor(Math.random() * names.length)] + "_" + Math.floor(Math.random() * 9000 + 1000);
+        const game = games[Math.floor(Math.random() * games.length)];
+        const amount = Math.floor(Math.random() * 500000 + 50000).toLocaleString();
+
+        const item = document.createElement('div');
+        item.className = "winner-item flex-shrink-0 flex items-center bg-gray-900/50 p-2 rounded-md w-56 border border-green-900/30";
+        item.innerHTML = `
+          <img src="${game.icon}" class="w-12 h-12 rounded-md object-cover ml-3" alt="game" />
+          <div class="flex flex-col text-xs overflow-hidden text-right">
+            <span class="text-gray-200 font-bold truncate leading-relaxed">${name}</span>
+            <span class="font-bold text-lime-400 text-sm mt-1">${amount} ل.س</span>
+          </div>
+        `;
+
+        winnersContainer.prepend(item);
+        if (winnersContainer.children.length > 15) {
+          winnersContainer.removeChild(winnersContainer.lastElementChild);
+        }
+      }
+
+      function startWinnerFeed() {
+        for(let i=0; i<6; i++) generateWinner();
+        setInterval(generateWinner, 4000);
+      }
+
+      // Restore state on load
+      if (localStorage.getItem('app_entered') === 'true') {
+        enterApp();
+      }
+    </script>
+  </body>
+</html>
